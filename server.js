@@ -5,11 +5,9 @@ import dotenv from "dotenv";
 dotenv.config();
 
 const app = express();
-app.use(express.json());
 
-app.get("/", (req, res) => {
-  res.send("Redline Casino backend is running.");
-});
+app.use(express.json());
+app.use(express.static("public"));
 
 app.get("/health", (req, res) => {
   res.json({
